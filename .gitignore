@@ -1,0 +1,12 @@
+# скомпільовані програми (збираються командою з README)
+ЛР_2/floyd
+ЛР_3/floyd_omp
+ЛР_3/poly_openmp
+ЛР_4/poly_mpi
+*.dSYM/
+*.o
+*.out
+*.exe
+# службові файли macOS і Word
+.DS_Store
+~$*

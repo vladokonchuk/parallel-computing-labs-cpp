@@ -1,0 +1,22 @@
+Лабораторна робота 3 — OpenMP (C++17)
+
+Відкрити папку ЛР_3 у терміналі.
+
+Компіляція на macOS (потрібна бібліотека: brew install libomp):
+  clang++ -O2 -std=c++17 -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp poly_openmp.cpp -o poly_openmp
+  clang++ -O2 -std=c++17 -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp floyd_omp.cpp -o floyd_omp
+
+Компіляція з g++ (Linux, MinGW):
+  g++ -O2 -std=c++17 -fopenmp poly_openmp.cpp -o poly_openmp
+  g++ -O2 -std=c++17 -fopenmp floyd_omp.cpp -o floyd_omp
+
+Visual Studio: C/C++ → Language → Open MP Support = Yes, стандарт C++17,
+у Command Line додати /utf-8. Перед запуском у консолі виконати: chcp 65001
+
+Завдання 1 (сума поліномів):
+  ./poly_openmp 1000000 2 4 8            N = 1 000 000, заміри для 2, 4 і 8 потоків
+
+Завдання 2 (Флойд–Уоршелл):
+  ./floyd_omp дані/test2.txt all 4       усі пари, 4 потоки
+  ./floyd_omp дані/test3.txt pair 7 2 2  шлях 7 -> 2, 2 потоки
+  ./floyd_omp bench 2000 8               випадковий граф на 2000 вершин, 8 потоків

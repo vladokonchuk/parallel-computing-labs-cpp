@@ -1,0 +1,15 @@
+Лабораторна робота 4 — MPI (C++17)
+
+Відкрити папку ЛР_4 у терміналі.
+
+macOS / Linux (на macOS: brew install mpich):
+  mpicxx -O2 -std=c++17 poly_mpi.cpp -o poly_mpi
+  mpiexec -n 4 ./poly_mpi 1000000
+
+Windows (Visual Studio + Microsoft MPI):
+  встановити msmpisetup.exe і msmpisdk.msi, у властивостях проєкту додати
+  шляхи $(MSMPI_INC) і $(MSMPI_LIB64) та бібліотеку msmpi.lib, стандарт C++17,
+  у Command Line додати /utf-8. Перед запуском у консолі: chcp 65001
+  mpiexec -n 4 poly_mpi.exe 1000000
+
+-n — кількість процесів (1, 2, 4, 8), останнє число — N від 10000 до 1000000.
